@@ -1,0 +1,26 @@
+NOVENTIA PICKING 3.7.7 - FINALIZAR PEDIDOS ASIGNADOS
+
+ACTUALIZAR
+1. Descomprime este ZIP y reemplaza activar-pedidos-automaticos.mjs
+   en la carpeta de tu sistema, al lado de index.html.
+2. En Terminal ejecuta:
+
+   cd "/Users/papu/Documents/Noventia/SistemaPickeo/DasboardP"
+   node activar-pedidos-automaticos.mjs --solo-actualizar
+
+3. Recarga la misma pestaña de Chrome y verifica PICKING 3.7.7 al pie.
+   Se conservan los pedidos, las cuentas, el inventario y el conector.
+
+FINALIZAR COMO ADMINISTRADOR O JEFE DE ALMACÉN
+Abre el folio del pedido y pulsa Finalizar pedido aunque siga Por iniciar.
+Puedes hacerlo aunque el responsable no tenga cuenta. Si verificaste que
+todas las piezas se surtieron y tienen reserva, pulsa Marcar todo surtido.
+Si el surtido ya está guardado, solo revisa las cantidades y confirma.
+
+Cuando faltan piezas, captura lo surtido por ubicación y caja, explica
+los faltantes y confirma. Se descuenta lo surtido y se libera el resto
+de la reserva. Se conserva a la persona asignada.
+
+Si hay piezas sin reserva y el pedido sigue por iniciar, verifica y
+actualiza el inventario y pulsa Recalcular ubicaciones antes de cerrar
+como completado.

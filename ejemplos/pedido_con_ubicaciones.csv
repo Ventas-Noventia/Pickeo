@@ -1,0 +1,3 @@
+Pedido,Clave,Descripción,Cantidad,Ubicación,Código de caja,Existencia
+PRUEBA-UBICADO,DEMO-001,Producto de ejemplo,2,A1-1,CAJA-DEMO-1,2
+PRUEBA-UBICADO,DEMO-001,Producto de ejemplo,1,B2-1,CAJA-DEMO-2,1
