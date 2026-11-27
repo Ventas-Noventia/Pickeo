@@ -1,26 +1,64 @@
-NOVENTIA PICKING 3.7.7 - FINALIZAR PEDIDOS ASIGNADOS
+NOVENTIA - RECUPERAR ACCESO AL PICKING Y COMPROBAR EL INICIO DE SESIÓN
 
-ACTUALIZAR
-1. Descomprime este ZIP y reemplaza activar-pedidos-automaticos.mjs
-   en la carpeta de tu sistema, al lado de index.html.
-2. En Terminal ejecuta:
+Esta versión cambia la contraseña, comprueba el inicio con la cuenta elegida
+y guarda la sesión en tu misma pestaña antes de mostrar Acceso comprobado.
+Después puedes pulsar Entrar al picking sin escribir las credenciales otra vez.
 
-   cd "/Users/papu/Documents/Noventia/SistemaPickeo/DasboardP"
-   node activar-pedidos-automaticos.mjs --solo-actualizar
+PASOS
 
-3. Recarga la misma pestaña de Chrome y verifica PICKING 3.7.7 al pie.
-   Se conservan los pedidos, las cuentas, el inventario y el conector.
+1. Si un recuperador anterior sigue abierto en Terminal, termínalo con Ctrl+C.
+   Mantén funcionando Live Server en http://127.0.0.1:5500/index.html.
+2. Coloca recuperar-acceso-verificado-5500.mjs junto a index.html en DasboardP.
+3. En otra ventana de Terminal ejecuta:
 
-FINALIZAR COMO ADMINISTRADOR O JEFE DE ALMACÉN
-Abre el folio del pedido y pulsa Finalizar pedido aunque siga Por iniciar.
-Puedes hacerlo aunque el responsable no tenga cuenta. Si verificaste que
-todas las piezas se surtieron y tienen reserva, pulsa Marcar todo surtido.
-Si el surtido ya está guardado, solo revisa las cantidades y confirma.
+cd "/Users/papu/Documents/Noventia/SistemaPickeo/DasboardP"
+node recuperar-acceso-verificado-5500.mjs
 
-Cuando faltan piezas, captura lo surtido por ubicación y caja, explica
-los faltantes y confirma. Se descuenta lo surtido y se libera el resto
-de la reserva. Se conserva a la persona asignada.
+4. En Chrome usa el mismo perfil donde utilizabas el picking. Si Chrome no se
+   abre automáticamente, copia la dirección completa que aparece en Terminal.
+5. Selecciona tu cuenta administradora. Se muestra su usuario exacto de acceso.
+6. Escribe y confirma una contraseña nueva de entre 8 y 128 caracteres.
+7. Pulsa Cambiar contraseña y comprobar acceso.
+8. Cuando aparezca Acceso comprobado, pulsa Entrar al picking. La sesión ya
+   está iniciada en esa misma pestaña. Si Live Server recarga automáticamente,
+   el inicio de sesión comprobado ya estará guardado antes de esa recarga.
 
-Si hay piezas sin reserva y el pedido sigue por iniciar, verifica y
-actualiza el inventario y pulsa Recalcular ubicaciones antes de cerrar
-como completado.
+El formulario muestra la dirección de tus datos. Si se abre desde otra
+dirección, bloquea el cambio y ofrece el enlace a la dirección correcta.
+Si no encuentra administradores en el perfil actual, lo indica y conserva
+los datos. Usa el perfil de Chrome donde estaba tu cuenta.
+
+Si falla la comprobación después de guardar la contraseña, el formulario
+muestra que el acceso aún no quedó comprobado y explica el motivo. Comparte
+solo ese mensaje para revisar el caso. Conserva la contraseña para ti.
+
+PARA LAS SIGUIENTES ENTRADAS
+
+Usa http://127.0.0.1:5500/index.html en tu mismo perfil, el usuario que mostró
+el formulario y la contraseña nueva. El navegador puede conservar una
+contraseña anterior en su autocompletado: escribe la nueva al iniciar sesión.
+
+DATOS Y FUNCIONAMIENTO
+
+Solo se cambia la credencial de la cuenta administradora seleccionada y se
+registran la recuperación y el inicio de sesión. Se conservan nombre, perfil,
+organigrama, otras cuentas, inventario, reservas, pedidos, documentos y notas.
+Las sesiones anteriores de la cuenta deberán entrar otra vez.
+
+La contraseña se introduce y verifica en Chrome. No se envía al servicio
+local ni se imprime en Terminal. Se almacena un derivado PBKDF2 con sal nueva.
+El enlace permite un solo cambio y tiene vigencia de 15 minutos.
+
+Al terminar o cancelar con Ctrl+C se restablece el inicio normal y se retira
+el archivo temporal. Se conserva RESPALDO_ADMIN_INDEX_...html del inicio.
+La Terminal del recuperador debe mantenerse abierta hasta terminar.
+
+Requiere Node.js 20 o posterior. No requiere instalar paquetes npm ni Python.
+Se utiliza con la estructura de usuarios locales de Noventia Picking.
+
+Si originalmente usabas otra dirección local, indícala con --url, por ejemplo:
+
+node recuperar-acceso-verificado-5500.mjs --url http://localhost:5500/index.html
+
+La dirección, el puerto y el perfil de Chrome deben coincidir con los que
+usabas antes. Cambiar de dirección o de perfil utiliza otro almacenamiento.
